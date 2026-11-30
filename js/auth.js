@@ -69,16 +69,14 @@ window.Bouzian = window.Bouzian || {};
       await db.auth.signOut();
     },
 
-    // ===== Wachtwoord vergeten (klant én personeel) =====
-    // Stuurt een mail met een link naar account.html. Geeft '' of de foutmelding.
-    async wachtwoordVergeten(email) {
-      const { error } = await db.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
-        redirectTo: new URL('account.html', window.location.href).href
-      });
-      return error ? vertaal(error) : '';
+    // Toegangssleutel van de ingelogde gebruiker (nodig voor de welkomstmail), of null
+    async toegangsSleutel() {
+      const { data: { session } } = await db.auth.getSession();
+      return session ? session.access_token : null;
     },
 
-    // Komt de gebruiker binnen via de link uit de "wachtwoord vergeten"-mail?
+    // ===== Wachtwoord vergeten (klant én personeel) =====
+    // De mail zelf verstuurt mail.js. Komt de gebruiker binnen via de link uit de "wachtwoord vergeten"-mail?
     isHerstelLink() {
       return window.location.hash.includes('type=recovery');
     },

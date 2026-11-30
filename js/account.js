@@ -110,6 +110,8 @@
 
     const resultaat = await bezig($('regForm'), 'Bezig…', () => auth.registreerKlant(gegevens));
     if (!resultaat.ok) return fout(resultaat.fout);
+    // Welkomstmail sturen (niet wachten: de klant kan meteen verder)
+    auth.toegangsSleutel().then(token => { if (token) Bouzian.mail.stuurWelkom(token); });
     $('regForm').reset();
     naInloggen();
   });
@@ -169,9 +171,9 @@
       $('vergetenErr').textContent = 'Vul een geldig e-mailadres in.';
       return;
     }
-    const fout = await bezig($('vergetenForm'), 'Bezig…', () => auth.wachtwoordVergeten(email));
-    if (fout) {
-      $('vergetenErr').textContent = fout;
+    const r = await bezig($('vergetenForm'), 'Bezig…', () => Bouzian.mail.stuurHerstelLink(email));
+    if (!r.ok) {
+      $('vergetenErr').textContent = 'De mail kon niet verstuurd worden. Probeer het later opnieuw of bel de winkel.';
     } else {
       // Zelfde melding of het adres bestaat of niet: zo kan niemand uitzoeken wie een account heeft
       $('vergetenOk').textContent = 'Als er een account bestaat met dit adres, hebt u nu een mail ontvangen. Kijk ook bij ongewenste mail.';
