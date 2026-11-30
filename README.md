@@ -91,11 +91,27 @@ personeelsaccount maken. Dat gebeurt alleen in Supabase:
 Iemand die geen personeel meer is: zet `rol` terug op `klant`, of verwijder de
 gebruiker bij **Authentication → Users**.
 
-## Bevestigingsmail
+## Mails
 
-Elke klant vult een e-mailadres in. Het echte versturen is **nog niet actief**
-(`js/mail.js`): dat komt via een Supabase Edge Function met Resend
-(www.resend.com). Daarvoor is een Resend-account met API-sleutel nodig.
+Er zijn twee mails, allebei verstuurd vanaf hetzelfde Gmail-adres van de zaak:
+
+| Mail | Wanneer | Wie verstuurt |
+| ---- | ------- | ------------- |
+| Account bevestigen | klant maakt een account | Supabase Auth (SMTP-instelling) |
+| Bestelbevestiging met bestelnummer | elke bestelling, ook als gast | Supabase-functie `bestelmail` (`js/mail.js` roept ze op) |
+
+Instellen (eenmalig, in Supabase):
+
+1. Google: maak een app-wachtwoord op myaccount.google.com/apppasswords.
+2. **Edge Functions → Secrets**: voeg `GMAIL_USER` (het Gmail-adres) en
+   `GMAIL_APP_PASSWORD` (het app-wachtwoord) toe → bestelmail werkt.
+3. **Authentication → Emails → SMTP Settings**: host `smtp.gmail.com`, poort
+   `465`, gebruiker = Gmail-adres, wachtwoord = app-wachtwoord.
+4. **Authentication → Sign In / Providers → Email**: *Confirm email* aan →
+   accountmail werkt.
+
+De tekst van de bestelmail staat in de functie `bestelmail` (Supabase →
+Edge Functions). Elke bestelling krijgt maximaal één mail (kolom `mail_verstuurd`).
 
 ## Nog te doen voor de echte versie
 

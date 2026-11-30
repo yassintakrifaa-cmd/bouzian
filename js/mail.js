@@ -1,14 +1,20 @@
 // E-MAIL: bevestiging van een bestelling naar de klant sturen.
 //
-// NOG NIET ACTIEF. Supabase verstuurt zelf geen bestelmails. Daarvoor komt er
-// een Supabase Edge Function die via Resend (www.resend.com) mailt.
-// Tot dan wordt er niets verstuurd en tonen we de mail in de Console (F12).
+// De mail wordt verstuurd door de Supabase-functie `bestelmail` (op de server).
+// Die stuurt alleen naar het e-mailadres dat bij de bestelling bewaard is, en
+// maximaal één keer per bestelling. Het mailwachtwoord staat dus NIET in de website.
 window.Bouzian = window.Bouzian || {};
 
 Bouzian.mail = {
-  // Geeft een Promise terug met { ok: true/false, demo: true/false }
+  // Geeft een Promise terug met { ok: true/false }
   stuurBevestiging(bestelling) {
-    console.info('DEMO: bevestiging zou verstuurd worden naar', bestelling.email, bestelling);
-    return Promise.resolve({ ok: true, demo: true });
+    const c = Bouzian.config;
+    return fetch(c.supabaseUrl + '/functions/v1/bestelmail', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: c.supabaseKey },
+      body: JSON.stringify({ id: bestelling.id })
+    })
+      .then(antwoord => ({ ok: antwoord.ok }))
+      .catch(() => ({ ok: false }));
   }
 };

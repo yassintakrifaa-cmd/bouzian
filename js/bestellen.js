@@ -134,11 +134,9 @@
     const ophaalTekst = `U kunt uw bestelling ophalen ${bestelling.pickup.toLowerCase()}. Vermeld dit nummer in de winkel. Betalen gebeurt bij het afhalen.`;
     $('doneText').textContent = ophaalTekst + ` Een bevestiging wordt verstuurd naar ${bestelling.email}…`;
     Bouzian.mail.stuurBevestiging(bestelling).then(r => {
-      const mailTekst = r.demo
-        ? ` (Demo: er is geen echte e-mail verstuurd naar ${bestelling.email}.)`
-        : r.ok
-          ? ` We hebben een bevestiging gestuurd naar ${bestelling.email}.`
-          : ` De bevestigingsmail kon niet verstuurd worden. Noteer dus zeker uw bestelnummer.`;
+      const mailTekst = r.ok
+        ? ` We hebben een bevestiging gestuurd naar ${bestelling.email}.`
+        : ` De bevestigingsmail kon niet verstuurd worden. Noteer dus zeker uw bestelnummer.`;
       $('doneText').textContent = ophaalTekst + mailTekst;
     });
     $('doneAccount').hidden = !klant;
