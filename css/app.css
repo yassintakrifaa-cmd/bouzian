@@ -86,6 +86,9 @@ header.admin .btn.ghost:hover { background: #333; }
 .code { margin: 0; font-family: "Zilla Slab", Georgia, serif; font-size: 34px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* Login & account */
+.login { max-width: 440px; margin: 24px auto; }
+.ok { color: #1d5530; font-size: 14px; margin: 0; }
+.ok:empty { display: none; }
 .auth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start; }
 .side { border-top: 4px solid var(--accent); }
 .side.staff { border-top-color: var(--ink); background: #fafafa; }

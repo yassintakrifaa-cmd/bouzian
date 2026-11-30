@@ -40,6 +40,7 @@
           <label>Wachtwoord<input id="loginPass" type="password" autocomplete="current-password"></label>
           <p class="err" id="loginErr" aria-live="polite"></p>
           <button class="btn" type="submit">Inloggen</button>
+          <p class="hint"><button class="link" type="button" data-vergeten>Wachtwoord vergeten?</button></p>
           <p class="hint">Nog geen account? <button class="link" type="button" id="naarRegistreren">Maak een account aan</button></p>
         </form>
 
@@ -65,9 +66,35 @@
           <label>Wachtwoord<input id="staffPass" type="password" autocomplete="current-password"></label>
           <p class="err" id="staffErr" aria-live="polite"></p>
           <button class="btn dark" type="submit">Naar het slagersscherm</button>
+          <p class="hint"><button class="link" type="button" data-vergeten>Wachtwoord vergeten?</button></p>
         </form>
       </div>
     </div>
+  </section>
+
+  <!-- Wachtwoord vergeten: e-mailadres invullen -->
+  <section id="vergetenView" hidden>
+    <form class="panel form login" id="vergetenForm" novalidate>
+      <h1>Wachtwoord vergeten</h1>
+      <p class="hint">Vul het e-mailadres van uw account in. U krijgt een mail met een link om een nieuw wachtwoord te kiezen.</p>
+      <label>E-mailadres<input id="vergetenEmail" type="email" autocomplete="email"></label>
+      <p class="err" id="vergetenErr" aria-live="polite"></p>
+      <p class="ok" id="vergetenOk" aria-live="polite"></p>
+      <button class="btn" type="submit">Stuur mij een link</button>
+      <p class="hint"><button class="link" type="button" id="vergetenTerug">← Terug naar inloggen</button></p>
+    </form>
+  </section>
+
+  <!-- Via de link uit de mail: nieuw wachtwoord kiezen -->
+  <section id="nieuwView" hidden>
+    <form class="panel form login" id="nieuwForm" novalidate>
+      <h1>Nieuw wachtwoord</h1>
+      <p class="hint">Kies een nieuw wachtwoord voor uw account.</p>
+      <label>Nieuw wachtwoord (min. 6 tekens)<input id="nieuwPass" type="password" autocomplete="new-password"></label>
+      <label>Herhaal het wachtwoord<input id="nieuwPass2" type="password" autocomplete="new-password"></label>
+      <p class="err" id="nieuwErr" aria-live="polite"></p>
+      <button class="btn" type="submit">Wachtwoord opslaan</button>
+    </form>
   </section>
 
   <!-- Ingelogd: gegevens en bestellingen -->

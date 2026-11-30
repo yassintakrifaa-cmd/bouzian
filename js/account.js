@@ -44,14 +44,18 @@
   }
 
   // ---------- Juiste scherm tonen ----------
+  // Er is altijd maar één scherm zichtbaar
+  function scherm(id) {
+    ['loginView', 'vergetenView', 'nieuwView', 'accountView'].forEach(s => { $(s).hidden = s !== id; });
+  }
+
   async function toon() {
     const klant = await auth.huidigeKlant();
     if (klant && klant.rol === 'slager') {
       window.location.href = 'slager/index.html';
       return;
     }
-    $('loginView').hidden = !!klant;
-    $('accountView').hidden = !klant;
+    scherm(klant ? 'accountView' : 'loginView');
     if (!klant) return;
 
     $('klantNaam').textContent = klant.naam || klant.email;
@@ -147,6 +151,55 @@
     toon();
   });
 
+  // ---------- Wachtwoord vergeten ----------
+  document.querySelectorAll('[data-vergeten]').forEach(knop => knop.addEventListener('click', () => {
+    $('vergetenErr').textContent = '';
+    $('vergetenOk').textContent = '';
+    scherm('vergetenView');
+    $('vergetenEmail').focus();
+  }));
+  $('vergetenTerug').addEventListener('click', () => scherm('loginView'));
+
+  $('vergetenForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    $('vergetenErr').textContent = '';
+    $('vergetenOk').textContent = '';
+    const email = $('vergetenEmail').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      $('vergetenErr').textContent = 'Vul een geldig e-mailadres in.';
+      return;
+    }
+    const fout = await bezig($('vergetenForm'), 'Bezig…', () => auth.wachtwoordVergeten(email));
+    if (fout) {
+      $('vergetenErr').textContent = fout;
+    } else {
+      // Zelfde melding of het adres bestaat of niet: zo kan niemand uitzoeken wie een account heeft
+      $('vergetenOk').textContent = 'Als er een account bestaat met dit adres, hebt u nu een mail ontvangen. Kijk ook bij ongewenste mail.';
+    }
+  });
+
+  // ---------- Nieuw wachtwoord (via de link uit de mail) ----------
+  function toonNieuwWachtwoord() {
+    scherm('nieuwView');
+    $('nieuwPass').focus();
+  }
+
+  $('nieuwForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const ww = $('nieuwPass').value;
+    if (ww.length < 6) { $('nieuwErr').textContent = 'Kies een wachtwoord van minstens 6 tekens.'; return; }
+    if (ww !== $('nieuwPass2').value) { $('nieuwErr').textContent = 'De twee wachtwoorden zijn niet gelijk.'; return; }
+    const fout = await bezig($('nieuwForm'), 'Bezig…', () => auth.nieuwWachtwoord(ww));
+    if (fout) { $('nieuwErr').textContent = fout; return; }
+    $('nieuwForm').reset();
+    history.replaceState(null, '', window.location.pathname); // link uit de adresbalk halen
+    alert('Uw wachtwoord is gewijzigd. U bent nu ingelogd.');
+    toon();
+  });
+  ['nieuwPass', 'nieuwPass2'].forEach(id => $(id).addEventListener('input', () => { $('nieuwErr').textContent = ''; }));
+
   // ---------- Start ----------
-  toon();
+  auth.opHerstel(toonNieuwWachtwoord);
+  if (auth.isHerstelLink()) toonNieuwWachtwoord();
+  else toon();
 })();
