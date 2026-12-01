@@ -7,7 +7,11 @@ Halal slagerij, Weerstandlaan 46, 2660 Antwerpen.
 
 ```
 bouzian/
-├── index.html            Homepage (info, aanbod, openingsuren, contact)
+├── index.html            Homepage (foto, infobalk, korte blokken naar de pagina's)
+├── winkel.html           De winkel
+├── aanbod.html           Alle producten en prijzen (+ uitverkocht)
+├── hoe-bestellen.html    Uitleg bestellen + veelgestelde vragen
+├── contact.html          Openingsuren, adres en kaart
 ├── bestellen.html        Bestelpagina voor klanten
 ├── account.html          Inloggen (kant klanten + kant personeel), klantaccount
 ├── slager/
@@ -18,7 +22,7 @@ bouzian/
 ├── js/
 │   ├── config.js         Winkelgegevens (telefoon, sluitingsdag, ophaaluren)
 │   ├── producten.js      Productenlijst met prijzen (homepage + bestellen)
-│   ├── aanbod.js         Toont de productenlijst op de homepage
+│   ├── aanbod.js         Toont de productenlijst op aanbod.html
 │   ├── helpers.js        Kleine hulpfuncties (prijzen, tekst)
 │   ├── database.js       Verbinding met Supabase
 │   ├── opslag.js         Bestellingen en uitverkocht (Supabase-database)
@@ -36,7 +40,7 @@ bouzian/
 | -------------------------------------- | -------------------- |
 | een prijs of product aanpassen         | `js/producten.js`    |
 | telefoon, sluitingsdag, ophaaluren     | `js/config.js`       |
-| teksten op de homepage                 | `index.html`         |
+| teksten op de site                     | `index.html`, `winkel.html`, `aanbod.html`, `hoe-bestellen.html`, `contact.html` |
 | kleuren of lettertypes                 | `css/style.css`, `css/app.css` |
 | iets aan het bestellen veranderen      | `js/bestellen.js`    |
 | iets aan het slagersscherm veranderen  | `js/slager.js`       |

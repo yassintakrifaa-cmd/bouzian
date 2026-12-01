@@ -52,6 +52,42 @@ nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: spac
 .menu { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 16px; }
 .menu a:not(.btn) { color: var(--ink-soft); text-decoration: none; }
 .menu a:not(.btn):hover { color: var(--accent); }
+.menu a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+
+/* Kopblok bovenaan subpagina's */
+.page-head { background: var(--bg-2); border-bottom: 1px solid var(--line); padding: 48px 0 40px; }
+.page-head h1 { font-size: 46px; margin: 6px 0 10px; }
+.page-head .muted { max-width: 640px; font-size: 18px; }
+.crumbs { font-size: 14px; color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--accent); }
+
+/* Blokken op de homepage */
+.teasers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.teaser { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); overflow: hidden; color: var(--ink); text-decoration: none; transition: box-shadow .15s; }
+.teaser:hover { color: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.teaser img { width: 100%; height: 170px; object-fit: cover; object-position: center top; }
+.teaser-body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.teaser-body h3 { font-size: 24px; }
+.teaser-body p { color: var(--muted); }
+.teaser-list { margin: 4px 0 0; padding-left: 20px; color: var(--muted); }
+.teaser-link { margin-top: auto; padding-top: 10px; color: var(--accent); font-weight: 600; }
+
+/* Oproep onderaan */
+.cta { background: var(--ink); color: #fff; padding: 56px 0; }
+.cta-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+.cta h2 { margin-bottom: 6px; }
+.cta p { color: #cfcfcf; }
+
+/* Veelgestelde vragen */
+.narrow { max-width: 780px; }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; }
+.faq summary { cursor: pointer; padding: 16px 20px; font-weight: 600; list-style: none; position: relative; padding-right: 48px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 20px; top: 12px; font-size: 22px; color: var(--accent); }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding: 0 20px 18px; color: var(--muted); }
+.buttons.spaced { margin-top: 24px; }
 
 /* 1. Hero: tekst links, foto van het bord rechts */
 .hero { background: var(--ink); color: #fff; padding: 64px 0; }
@@ -131,6 +167,7 @@ footer a:hover { color: #fff; }
 /* Tablet */
 @media (max-width: 960px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .teasers { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Gsm */
@@ -140,6 +177,8 @@ footer a:hover { color: #fff; }
   .hero { padding: 40px 0; }
   .hero-grid, .split, .steps, .info-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .hero h1 { font-size: 38px; }
+  .page-head { padding: 32px 0 28px; }
+  .page-head h1 { font-size: 34px; }
   .hero-img { max-width: none; height: 340px; justify-self: stretch; }
   .shop-img { max-width: none; }
   h2 { font-size: 30px; }
