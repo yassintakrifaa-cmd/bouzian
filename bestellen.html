@@ -14,11 +14,13 @@
 <header>
   <div class="wrap">
     <a class="logo" href="index.html">Bouzian<small>Halal slagerij</small></a>
-    <nav class="nav">
+    <a href="bestellen.html" class="btn btn-gsm">Bestellen</a>
+    <button class="menu-knop" type="button" aria-expanded="false" aria-controls="hoofdmenu" data-menu-knop><span aria-hidden="true">☰</span> Menu</button>
+    <nav class="nav" id="hoofdmenu">
       <a href="winkel.html">De winkel</a>
       <a href="aanbod.html">Aanbod</a>
       <a href="hoe-bestellen.html">Hoe bestellen</a>
-      <a href="contact.html">Openingsuren &amp; contact</a>
+      <a href="contact.html">Contact</a>
       <a href="account.html">Mijn account</a>
       <a href="bestellen.html" class="btn" aria-current="page">Bestellen</a>
     </nav>
@@ -90,6 +92,7 @@
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/menu.js"></script>
 <script src="js/config.js"></script>
 <script src="js/producten.js"></script>
 <script src="js/helpers.js"></script>

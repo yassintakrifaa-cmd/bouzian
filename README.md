@@ -24,6 +24,7 @@ bouzian/
 │   ├── producten.js      Productenlijst met prijzen (homepage + bestellen)
 │   ├── aanbod.js         Toont de productenlijst op aanbod.html
 │   ├── helpers.js        Kleine hulpfuncties (prijzen, tekst)
+│   ├── menu.js           Uitklapmenu op de gsm (knop "Menu")
 │   ├── database.js       Verbinding met Supabase
 │   ├── opslag.js         Bestellingen en uitverkocht (Supabase-database)
 │   ├── auth.js           Inloggen klant én slager (Supabase Auth)
