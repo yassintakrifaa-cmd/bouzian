@@ -68,6 +68,24 @@
       ? items.map(p => `<div><span>${hoeveelheid(p, mandje[p.id])} ${p.name}</span><span>${euro(p.price * mandje[p.id])}</span></div>`).join('')
       : '<p class="hint">Nog niets gekozen.</p>';
     $('total').textContent = euro(totaal());
+    toonGsmBalk();
+  }
+
+  // ---------- Balk onderaan (alleen zichtbaar op de gsm, via CSS) ----------
+  let formulierInBeeld = false;
+
+  function toonGsmBalk() {
+    const aantal = gekozenProducten().length;
+    $('mobileBarText').textContent = `${aantal} ${aantal === 1 ? 'product' : 'producten'} · ${euro(totaal())}`;
+    // Verbergen als er niets gekozen is, het formulier al in beeld is, of de bestelling klaar is
+    $('mobileBar').hidden = !aantal || formulierInBeeld || $('shop').hidden;
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([kijk]) => {
+      formulierInBeeld = kijk.isIntersecting;
+      toonGsmBalk();
+    }, { threshold: 0.15 }).observe($('orderForm'));
   }
 
   // ---------- Ophaaldagen en -uren ----------
@@ -150,6 +168,7 @@
     $('doneAccount').hidden = !klant;
     $('shop').hidden = true;
     $('done').hidden = false;
+    $('mobileBar').hidden = true;
 
     mandje = {};
     $('orderForm').reset();

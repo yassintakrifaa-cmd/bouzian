@@ -186,6 +186,8 @@ footer a:hover { color: #fff; }
   .info-grid > div { border-left: 0; border-top: 1px solid var(--line); padding: 20px 0; }
   .info-grid > div:first-child { border-top: 0; }
   .grid { grid-template-columns: minmax(0, 1fr); }
+  header { position: static; }
+  .logo { font-size: 26px; }
   nav { justify-content: center; }
-  .menu { justify-content: center; gap: 8px 18px; }
+  .menu { justify-content: center; gap: 6px 16px; font-size: 15px; }
 }
