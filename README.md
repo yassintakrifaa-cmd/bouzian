@@ -124,3 +124,9 @@ Edge Functions). Elke bestelling krijgt maximaal één mail (kolom `mail_verstuu
 - [ ] Eigen foto's in `images/` (nu voorbeeldfoto's van internet)
 - [ ] Bevestigingsmail via Resend activeren
 - [ ] Privacyverklaring (we bewaren naam, telefoon en e-mail van klanten)
+
+## Na een aanpassing aan CSS of JavaScript
+
+Achter elke stijl- en scriptlink staat een versienummer, bv. `css/style.css?v=4`.
+Verhoog dat nummer (overal hetzelfde, bv. naar `?v=5`) na een aanpassing. Dan
+laden gsm's en browsers meteen de nieuwe versie in plaats van een oude kopie.

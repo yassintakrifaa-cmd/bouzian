@@ -205,7 +205,8 @@ footer a:hover { color: #fff; }
   .hero h1 { font-size: 38px; }
   .page-head { padding: 32px 0 28px; }
   .page-head h1 { font-size: 34px; }
-  .hero-img { max-width: none; height: 340px; justify-self: stretch; }
+  .hero-img { max-width: none; height: 240px; justify-self: stretch; object-position: center 70%; }
+  .hero .buttons .btn { flex: 1 1 100%; }
   .shop-img { max-width: none; }
   h2 { font-size: 30px; }
   .info-grid { gap: 0; }
