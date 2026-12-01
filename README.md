@@ -127,6 +127,6 @@ Edge Functions). Elke bestelling krijgt maximaal één mail (kolom `mail_verstuu
 
 ## Na een aanpassing aan CSS of JavaScript
 
-Achter elke stijl- en scriptlink staat een versienummer, bv. `css/style.css?v=4`.
+Achter elke stijl- en scriptlink staat een versienummer, bv. `css/style.css?v=5`.
 Verhoog dat nummer (overal hetzelfde, bv. naar `?v=5`) na een aanpassing. Dan
 laden gsm's en browsers meteen de nieuwe versie in plaats van een oude kopie.

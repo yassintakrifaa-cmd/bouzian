@@ -113,7 +113,10 @@
   // ---------- Controle en versturen ----------
   function fout(tekst, veld) {
     $('err').textContent = tekst;
-    if (veld) $(veld).focus();
+    // Op de gsm de foutmelding (of het foute veld) in beeld brengen, anders ziet de klant ze niet
+    const doel = veld ? $(veld) : $('err');
+    doel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (veld) $(veld).focus({ preventScroll: true });
   }
 
   async function plaatsBestelling(e) {
@@ -125,8 +128,9 @@
 
     if (!items.length) return fout('Kies eerst minstens één product.');
 
-    // Niet ingelogd? Eerst vragen: inloggen, account maken of als gast verder
-    if (!klant && !gastGekozen) {
+    // Niet ingelogd? Eerst vragen: inloggen, account maken of als gast verder.
+    // Oudere gsm's (bv. iPhone met oude iOS) kennen dit venster niet: dan gewoon als gast verder.
+    if (!klant && !gastGekozen && typeof $('keuzeDialog').showModal === 'function') {
       $('keuzeDialog').showModal();
       return;
     }
@@ -197,7 +201,7 @@
   $('keuzeGast').addEventListener('click', () => {
     gastGekozen = true;
     $('keuzeDialog').close();
-    $('orderForm').requestSubmit(); // verder met bestellen
+    plaatsBestelling(new Event('submit', { cancelable: true })); // verder met bestellen (werkt ook op oudere gsm's)
   });
   $('keuzeSluit').addEventListener('click', () => $('keuzeDialog').close());
 
