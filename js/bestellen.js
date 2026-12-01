@@ -7,6 +7,7 @@
   let klant = null; // null = bestellen als gast
 
   let mandje = {}; // { productId: aantal }
+  let gastGekozen = false; // klant koos in het keuzevenster "Verder als gast"
 
   // ---------- Klant: ingelogd of gast ----------
   function toonKlant() {
@@ -105,6 +106,13 @@
     const email = $('email').value.trim();
 
     if (!items.length) return fout('Kies eerst minstens één product.');
+
+    // Niet ingelogd? Eerst vragen: inloggen, account maken of als gast verder
+    if (!klant && !gastGekozen) {
+      $('keuzeDialog').showModal();
+      return;
+    }
+
     if (!naam) return fout('Vul uw naam in.', 'name');
     if (telefoon.replace(/\D/g, '').length < 9) return fout('Vul een geldig telefoonnummer in.', 'phone');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fout('Vul een geldig e-mailadres in voor de bevestiging.', 'email');
@@ -160,6 +168,20 @@
     toonProducten();
   });
 
+  // ---------- Keuzevenster: inloggen of als gast ----------
+  function bewaarEnGa(adres) {
+    opslag.bewaarMandje({ mandje: mandje, note: $('note').value, day: $('day').value, time: $('time').value });
+    window.location.href = adres;
+  }
+  $('keuzeInloggen').addEventListener('click', () => bewaarEnGa('account.html?terug=bestellen'));
+  $('keuzeRegistreren').addEventListener('click', () => bewaarEnGa('account.html?terug=bestellen&nieuw=1'));
+  $('keuzeGast').addEventListener('click', () => {
+    gastGekozen = true;
+    $('keuzeDialog').close();
+    $('orderForm').requestSubmit(); // verder met bestellen
+  });
+  $('keuzeSluit').addEventListener('click', () => $('keuzeDialog').close());
+
   ['name', 'phone', 'email'].forEach(id => $(id).addEventListener('input', () => { $('err').textContent = ''; }));
   $('orderForm').addEventListener('submit', plaatsBestelling);
   $('again').addEventListener('click', () => {
@@ -176,6 +198,16 @@
   } catch (err) {
     $('err').textContent = 'Kon de beschikbaarheid niet laden. Vernieuw de pagina.';
   }
+
+  // Terug van het inloggen? Dan het bewaarde mandje terugzetten.
+  const bewaard = opslag.haalMandje();
+  if (bewaard) {
+    mandje = bewaard.mandje || {};
+    $('note').value = bewaard.note || '';
+    if (bewaard.day) $('day').value = bewaard.day;
+    if (bewaard.time) $('time').value = bewaard.time;
+  }
+
   toonKlant();
   toonProducten();
 })();

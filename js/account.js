@@ -204,4 +204,11 @@
   auth.opHerstel(toonNieuwWachtwoord);
   if (auth.isHerstelLink()) toonNieuwWachtwoord();
   else toon();
+
+  // Komt de klant van de bestelpagina? Zeg dat de bestelling bewaard is,
+  // en open meteen het juiste formulier.
+  if (terugNaarBestellen) {
+    $('loginIntro').textContent = 'Log in of maak een account aan. Daarna gaat u verder met uw bestelling: uw producten zijn bewaard.';
+    if (new URLSearchParams(window.location.search).get('nieuw') === '1') wissel(true);
+  }
 })();

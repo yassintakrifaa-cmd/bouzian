@@ -106,6 +106,24 @@ window.Bouzian = window.Bouzian || {};
       });
     },
 
+    // ---------- Mandje even bewaren ----------
+    // Als een klant tijdens het bestellen gaat inloggen, blijven de gekozen
+    // producten bewaard (alleen in dit browsertabblad, tot ze teruggehaald worden).
+    bewaarMandje(gegevens) {
+      try { sessionStorage.setItem('bouzian-mandje', JSON.stringify(gegevens)); } catch (e) { /* negeren */ }
+    },
+
+    // Geeft het bewaarde mandje terug (en wist het), of null
+    haalMandje() {
+      try {
+        const gegevens = JSON.parse(sessionStorage.getItem('bouzian-mandje'));
+        sessionStorage.removeItem('bouzian-mandje');
+        return gegevens;
+      } catch (e) {
+        return null;
+      }
+    },
+
     async zetStatus(code, status) {
       const b = bestellingen.find(x => x.code === code);
       if (!b) return;

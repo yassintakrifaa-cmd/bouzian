@@ -70,6 +70,19 @@
   </section>
 </main>
 
+<!-- Keuzevenster: inloggen of als gast verder (alleen als de klant niet ingelogd is) -->
+<dialog class="keuze" id="keuzeDialog" aria-labelledby="keuzeTitel">
+  <button class="keuze-sluit" type="button" id="keuzeSluit" aria-label="Sluiten">×</button>
+  <h2 id="keuzeTitel">Hoe wilt u verder gaan?</h2>
+  <p class="hint">Met een account worden uw gegevens voortaan ingevuld en volgt u de status van uw bestellingen. Uw gekozen producten blijven bewaard.</p>
+  <div class="keuze-opties">
+    <button class="btn" type="button" id="keuzeInloggen">Inloggen</button>
+    <button class="btn ghost" type="button" id="keuzeRegistreren">Account aanmaken</button>
+    <div class="keuze-of"><span>of</span></div>
+    <button class="btn ghost" type="button" id="keuzeGast">Verder als gast</button>
+  </div>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
 <script src="js/producten.js"></script>
